@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/layout_settings_header" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Videos and Canvas -->
+            <include
+                android:id="@+id/headerVideosCanvas"
+                layout="@layout/item_settings_header_text" />
+
+            <include
+                android:id="@+id/switchCanvas"
+                layout="@layout/item_settings_switch" />
+
+            <include
+                android:id="@+id/switchOtherVideos"
+                layout="@layout/item_settings_switch" />
+
+            <!-- Content preferences -->
+            <include
+                android:id="@+id/headerContentPreferences"
+                layout="@layout/item_settings_header_text" />
+
+            <include
+                android:id="@+id/switchExplicitContent"
+                layout="@layout/item_settings_switch" />
+
+            <!-- Display preferences -->
+            <include
+                android:id="@+id/headerDisplayPreferences"
+                layout="@layout/item_settings_header_text" />
+
+            <include
+                android:id="@+id/switchUnplayableSongs"
+                layout="@layout/item_settings_switch" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

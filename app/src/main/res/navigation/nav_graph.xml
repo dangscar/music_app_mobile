@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_home">
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.nlhd.feature_home.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/nav_search"
+        android:name="com.nlhd.feature_search.SearchFragment"
+        android:label="Search"
+        tools:layout="@layout/fragment_search">
+        <action
+            android:id="@+id/action_nav_search_to_searchDetailFragment"
+            app:destination="@id/searchDetailFragment" />
+        <action
+            android:id="@+id/action_nav_search_to_topicDetailFragment"
+            app:destination="@id/topicDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/topicDetailFragment"
+        android:name="com.nlhd.feature_search.TopicDetailFragment"
+        android:label="Topic Detail"
+        tools:layout="@layout/fragment_topic_detail">
+        <argument
+            android:name="topicId"
+            app:argType="string" />
+        <argument
+            android:name="topicName"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/searchDetailFragment"
+        android:name="com.nlhd.feature_search.SearchDetailFragment"
+        android:label="Search Detail"
+        tools:layout="@layout/fragment_search_detail">
+        <action
+            android:id="@+id/action_searchDetailFragment_to_searchResultFragment"
+            app:destination="@id/searchResultFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/searchResultFragment"
+        android:name="com.nlhd.feature_search.SearchResultFragment"
+        android:label="Search Result"
+        tools:layout="@layout/fragment_search_result">
+        <argument
+            android:name="query"
+            app:argType="string" />
+    </fragment>
+
+
+    <fragment
+        android:id="@+id/nav_library"
+        android:name="com.nlhd.feature_library.LibraryFragment"
+        android:label="Library"
+        tools:layout="@layout/fragment_library">
+        <action
+            android:id="@+id/action_nav_library_to_likedSongsFragment"
+            app:destination="@id/likedSongsFragment" />
+        <action
+            android:id="@+id/action_nav_library_to_createPlaylistFragment"
+            app:destination="@id/createPlaylistFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/createPlaylistFragment"
+        android:name="com.nlhd.feature_library.CreatePlaylistFragment"
+        android:label="Create Playlist"
+        tools:layout="@layout/fragment_create_playlist" />
+
+    <fragment
+        android:id="@+id/likedSongsFragment"
+        android:name="com.nlhd.feature_library.LikedSongsFragment"
+        android:label="Liked Songs"
+        tools:layout="@layout/fragment_liked_songs" />
+
+    <fragment
+        android:id="@+id/nav_premium"
+        android:name="com.nlhd.feature_premium.PremiumFragment"
+        android:label="Premium"
+        tools:layout="@layout/fragment_premium" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.nlhd.feature_profile.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_editProfileFragment"
+            app:destination="@id/editProfileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/editProfileFragment"
+        android:name="com.nlhd.feature_profile.EditProfileFragment"
+        android:label="Edit Profile"
+        tools:layout="@layout/fragment_edit_profile" />
+
+    <fragment
+        android:id="@+id/artistDetailFragment"
+        android:name="com.nlhd.feature_home.ArtistDetailFragment"
+        android:label="Artist Detail"
+        tools:layout="@layout/fragment_artist_detail">
+        <argument
+            android:name="artistId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/albumDetailFragment"
+        android:name="com.nlhd.feature_home.AlbumDetailFragment"
+        android:label="Album Detail"
+        tools:layout="@layout/fragment_album_detail">
+        <argument
+            android:name="albumId"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/playlistDetailFragment"
+        android:name="com.nlhd.feature_home.PlaylistDetailFragment"
+        android:label="Playlist Detail"
+        tools:layout="@layout/fragment_playlist_detail">
+        <argument
+            android:name="playlistId"
+            app:argType="string" />
+        <argument
+            android:name="title"
+            app:argType="string" />
+        <argument
+            android:name="cover"
+            app:argType="string" />
+        <argument
+            android:name="owner"
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.nlhd.feature_settings.SettingsFragment"
+        android:label="Settings"
+        tools:layout="@layout/fragment_settings">
+        <action
+            android:id="@+id/action_settingsFragment_to_accountSettingsFragment"
+            app:destination="@id/accountSettingsFragment" />
+        <action
+            android:id="@+id/action_settingsFragment_to_contentDisplaySettingsFragment"
+            app:destination="@id/contentDisplaySettingsFragment" />
+        <action
+            android:id="@+id/action_settingsFragment_to_privacySocialSettingsFragment"
+            app:destination="@id/privacySocialSettingsFragment" />
+        <action
+            android:id="@+id/action_settingsFragment_to_playbackSettingsFragment"
+            app:destination="@id/playbackSettingsFragment" />
+        <action
+            android:id="@+id/action_settingsFragment_to_notificationsSettingsFragment"
+            app:destination="@id/notificationsSettingsFragment" />
+        <action
+            android:id="@+id/action_settingsFragment_to_appsDevicesSettingsFragment"
+            app:destination="@id/appsDevicesSettingsFragment" />
+        <action
+            android:id="@+id/action_settingsFragment_to_dataSavingSettingsFragment"
+            app:destination="@id/dataSavingSettingsFragment" />
+        <action
+            android:id="@+id/action_settingsFragment_to_mediaQualitySettingsFragment"
+            app:destination="@id/mediaQualitySettingsFragment" />
+        <action
+            android:id="@+id/action_settingsFragment_to_advertisementsSettingsFragment"
+            app:destination="@id/advertisementsSettingsFragment" />
+        <action
+            android:id="@+id/action_settingsFragment_to_aboutSupportSettingsFragment"
+            app:destination="@id/aboutSupportSettingsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/accountSettingsFragment"
+        android:name="com.nlhd.feature_settings.AccountSettingsFragment"
+        android:label="Account Settings"
+        tools:layout="@layout/fragment_account_settings" />
+
+    <fragment
+        android:id="@+id/contentDisplaySettingsFragment"
+        android:name="com.nlhd.feature_settings.ContentDisplaySettingsFragment"
+        android:label="Content &amp; Display Settings"
+        tools:layout="@layout/fragment_content_display_settings" />
+
+    <fragment
+        android:id="@+id/privacySocialSettingsFragment"
+        android:name="com.nlhd.feature_settings.PrivacySocialSettingsFragment"
+        android:label="Privacy &amp; Social Settings"
+        tools:layout="@layout/fragment_privacy_social_settings" />
+
+    <fragment
+        android:id="@+id/playbackSettingsFragment"
+        android:name="com.nlhd.feature_settings.PlaybackSettingsFragment"
+        android:label="Playback Settings"
+        tools:layout="@layout/fragment_playback_settings" />
+
+    <fragment
+        android:id="@+id/notificationsSettingsFragment"
+        android:name="com.nlhd.feature_settings.NotificationsSettingsFragment"
+        android:label="Notifications Settings"
+        tools:layout="@layout/fragment_notifications_settings" />
+
+    <fragment
+        android:id="@+id/appsDevicesSettingsFragment"
+        android:name="com.nlhd.feature_settings.AppsDevicesSettingsFragment"
+        android:label="Apps &amp; Devices Settings"
+        tools:layout="@layout/fragment_apps_devices_settings" />
+
+    <fragment
+        android:id="@+id/dataSavingSettingsFragment"
+        android:name="com.nlhd.feature_settings.DataSavingSettingsFragment"
+        android:label="Data Saving Settings"
+        tools:layout="@layout/fragment_data_saving_settings" />
+
+    <fragment
+        android:id="@+id/mediaQualitySettingsFragment"
+        android:name="com.nlhd.feature_settings.MediaQualitySettingsFragment"
+        android:label="Media Quality Settings"
+        tools:layout="@layout/fragment_media_quality_settings" />
+
+    <fragment
+        android:id="@+id/advertisementsSettingsFragment"
+        android:name="com.nlhd.feature_settings.AdvertisementsSettingsFragment"
+        android:label="Advertisements Settings"
+        tools:layout="@layout/fragment_advertisements_settings" />
+
+    <fragment
+        android:id="@+id/aboutSupportSettingsFragment"
+        android:name="com.nlhd.feature_settings.AboutSupportSettingsFragment"
+        android:label="About &amp; Support Settings"
+        tools:layout="@layout/fragment_about_support_settings" />
+
+    <fragment
+        android:id="@+id/updatesFragment"
+        android:name="com.nlhd.feature_home.UpdatesFragment"
+        android:label="Your Updates"
+        tools:layout="@layout/fragment_updates" />
+
+    <fragment
+        android:id="@+id/listeningHistoryFragment"
+        android:name="com.nlhd.feature_listeninghistory.ListeningHistoryFragment"
+        android:label="Recents"
+        tools:layout="@layout/fragment_listening_history" />
+
+</navigation>

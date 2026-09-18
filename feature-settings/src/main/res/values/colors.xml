@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="gray">#A7A7A7</color>
+    <color name="background_dark">#121212</color>
+    <color name="spotify_green">#1DB954</color>
+
+    <color name="switch_track_on">#1DB954</color>   <!-- xanh lá khi bật -->
+    <color name="switch_track_off">#121212</color>  <!-- đen khi tắt -->
+    <color name="switch_thumb_color">#A7A7A7</color> <!-- nút tròn trắng -->
+</resources>

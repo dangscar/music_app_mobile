@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="action_nav_library_to_likedSongsFragment" type="id" />
+    <item name="action_nav_library_to_createPlaylistFragment" type="id" />
+    <item name="artistDetailFragment" type="id" />
+    <item name="albumDetailFragment" type="id" />
+    <item name="topicDetailFragment" type="id" />
+    <item name="playlistDetailFragment" type="id" />
+</resources>

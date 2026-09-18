@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#121212">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/layout_settings_header" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Track transitions -->
+            <include
+                android:id="@+id/headerTrackTransitions"
+                layout="@layout/item_settings_header_text" />
+
+            <include
+                android:id="@+id/switchGaplessPlayback"
+                layout="@layout/item_settings_switch" />
+
+            <include
+                android:id="@+id/switchAutoplay"
+                layout="@layout/item_settings_switch" />
+
+            <!-- Listening controls -->
+            <include
+                android:id="@+id/headerListeningControls"
+                layout="@layout/item_settings_header_text" />
+
+            <include
+                android:id="@+id/switchMonoAudio"
+                layout="@layout/item_settings_switch" />
+
+            <include
+                android:id="@+id/switchDeviceBroadcastStatus"
+                layout="@layout/item_settings_switch" />
+
+            <LinearLayout
+                android:id="@+id/btnEqualizer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:background="?attr/selectableItemBackground">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Equalizer"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:fontFamily="@font/spotifymix" />
+            </LinearLayout>
+
+            <!-- Video controls -->
+            <include
+                android:id="@+id/headerVideoControls"
+                layout="@layout/item_settings_header_text" />
+
+            <include
+                android:id="@+id/switchLargerVideo"
+                layout="@layout/item_settings_switch" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</LinearLayout>

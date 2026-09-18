@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="filter_all">All</string>
+    <string name="filter_music">Music</string>
+    <string name="filter_podcasts">Podcasts</string>
+    <string name="placeholder_artist_name">Artist Name</string>
+    <string name="placeholder_playlist_title">Playlist Title</string>
+    <string name="placeholder_playlist_desc">Playlist Description</string>
+</resources>

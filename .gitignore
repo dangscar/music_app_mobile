@@ -1,0 +1,32 @@
+# Android Studio and IntelliJ
+*.iml
+*.iws
+*.ipr
+.idea/
+.artifacts/
+
+# Gradle
+.gradle/
+build/
+/local.properties
+/captures
+.externalNativeBuild
+.cxx
+
+# System files
+.DS_Store
+
+# Android specific
+/app/build/
+/core/build/
+/data/build/
+/domain/build/
+/feature-auth/build/
+/feature-home/build/
+/feature-library/build/
+/feature-listeninghistory/build/
+/feature-player/build/
+/feature-premium/build/
+/feature-profile/build/
+/feature-search/build/
+/feature-settings/build/

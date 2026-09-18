@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#121212"
+    android:orientation="vertical">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp">
+
+        <ImageView
+            android:id="@+id/btnBack"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="12dp"
+            android:src="@drawable/ic_arrow_back"
+            android:contentDescription="@null"
+            app:tint="@color/white"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/spotifymix"
+            android:text="@string/settings_title"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toEndOf="@id/btnBack"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnSearch" />
+
+        <ImageView
+            android:id="@+id/btnSearch"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_marginEnd="12dp"
+            android:src="@drawable/ic_search"
+            android:contentDescription="@null"
+            android:tint="@color/white"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/itemAccount"
+                layout="@layout/item_settings_entry" />
+
+            <include
+                android:id="@+id/itemContent"
+                layout="@layout/item_settings_entry" />
+
+            <include
+                android:id="@+id/itemPrivacy"
+                layout="@layout/item_settings_entry" />
+
+            <include
+                android:id="@+id/itemPlayback"
+                layout="@layout/item_settings_entry" />
+
+            <include
+                android:id="@+id/itemNotifications"
+                layout="@layout/item_settings_entry" />
+
+            <include
+                android:id="@+id/itemDevices"
+                layout="@layout/item_settings_entry" />
+
+            <include
+                android:id="@+id/itemDataSaver"
+                layout="@layout/item_settings_entry" />
+
+            <include
+                android:id="@+id/itemQuality"
+                layout="@layout/item_settings_entry" />
+
+            <include
+                android:id="@+id/itemAds"
+                layout="@layout/item_settings_entry" />
+
+            <include
+                android:id="@+id/itemAbout"
+                layout="@layout/item_settings_entry" />
+
+            <Button
+                android:id="@+id/btnLogout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_margin="24dp"
+                android:background="@drawable/bg_logout_button"
+                android:fontFamily="@font/spotifymix"
+                android:text="@string/logout_text"
+                android:textAllCaps="false"
+                android:textColor="@color/black" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

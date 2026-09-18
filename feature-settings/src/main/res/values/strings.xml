@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_title">Settings</string>
+    <string name="account_title">Account</string>
+    <string name="account_subtitle">Username • Close account</string>
+    <string name="content_title">Content and display</string>
+    <string name="content_subtitle">Canvas • Allow explicit content</string>
+    <string name="privacy_title">Privacy and social</string>
+    <string name="privacy_subtitle">Private session • Public playlists</string>
+    <string name="playback_title">Playback</string>
+    <string name="playback_subtitle">Gapless playback • Autoplay</string>
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_subtitle">Push • Email</string>
+    <string name="apps_devices_title">Apps and devices</string>
+    <string name="apps_devices_subtitle">Google Maps • Spotify Connect control</string>
+    <string name="data_saving_title">Data-saving and offline</string>
+    <string name="data_saving_subtitle">Data saver mode • Downloads over cellular</string>
+    <string name="media_quality_title">Media quality</string>
+    <string name="media_quality_subtitle">Wi-Fi streaming quality • Audio download quality</string>
+    <string name="ads_title">Advertisements</string>
+    <string name="ads_subtitle">Tailored ads</string>
+    <string name="about_title">About and support</string>
+    <string name="about_subtitle">Version • Privacy Policy</string>
+    <string name="logout_text">Log out</string>
+</resources>

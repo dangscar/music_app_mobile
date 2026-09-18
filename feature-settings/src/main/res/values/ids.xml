@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="accountSettingsFragment" type="id" />
+    <item name="contentDisplaySettingsFragment" type="id" />
+    <item name="privacySocialSettingsFragment" type="id" />
+    <item name="playbackSettingsFragment" type="id" />
+    <item name="notificationsSettingsFragment" type="id" />
+    <item name="appsDevicesSettingsFragment" type="id" />
+    <item name="dataSavingSettingsFragment" type="id" />
+    <item name="mediaQualitySettingsFragment" type="id" />
+    <item name="advertisementsSettingsFragment" type="id" />
+    <item name="aboutSupportSettingsFragment" type="id" />
+</resources>

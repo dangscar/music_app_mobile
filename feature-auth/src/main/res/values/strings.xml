@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">MusicApp</string>
+    <string name="headline">Millions of songs.\nFree on Spotify.</string>
+    <string name="sign_up_free">Sign up free</string>
+    <string name="log_in">Log in</string>
+    <string name="login_title">Log In To Your Account</string>
+    <string name="email_hint">Email</string>
+    <string name="password_hint">Password</string>
+    <string name="forgot_password">Forgot Your Password?</string>
+    <string name="or_continue_with">Or Continue With</string>
+    <string name="dont_have_account">Don\'t have any account? <font color="#1DB954">Sign Up</font></string>
+    <string name="register_title">What\'s your email?</string>
+    <string name="register_subtitle">You\'ll need to confirm this email later.</string>
+    <string name="register">Continue</string>
+    <string name="already_have_account">Already have an account? <font color="#1DB954">Log In</font></string>
+    <string name="facebook">Facebook</string>
+    <string name="google">Google</string>
+    <string name="apple">Apple</string>
+    <string name="filter_all">All</string>
+    <string name="filter_music">Music</string>
+    <string name="filter_podcasts">Podcasts</string>
+    <string name="section_evening">Soundtrack your Wednesday evening</string>
+    <string name="section_shows">Shows to try</string>
+    <string name="mini_player_title">bye - super slowed</string>
+    <string name="mini_player_artist">Altare</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_search">Search</string>
+    <string name="nav_library">Your Library</string>
+    <string name="nav_premium">Premium</string>
+    <string name="nav_create">Create</string>
+    <string name="playlist_title_placeholder">Playlist Title</string>
+    <string name="playlist_desc_placeholder">Description goes here</string>
+    <string name="section_start_listening">Start listening</string>
+    <string name="section_start_listening_sub">Jump into a session based on your tastes</string>
+    <string name="song_title_placeholder">Song Title</string>
+    <string name="artist_name_placeholder">Artist Name</string>
+    <string name="more">More</string>
+</resources>
