@@ -207,6 +207,11 @@ class PlayerBottomSheetFragment : BottomSheetDialogFragment() {
             queueBottomSheet.show(childFragmentManager, "QueueBottomSheet")
         }
 
+        binding.ivMenu.setOnClickListener {
+            val songMenuBottomSheet = SongMenuBottomSheetFragment()
+            songMenuBottomSheet.show(childFragmentManager, "SongMenuBottomSheet")
+        }
+
         binding.timeBar.addListener(object : TimeBar.OnScrubListener {
 
             override fun onScrubStart(timeBar: TimeBar, position: Long) {}

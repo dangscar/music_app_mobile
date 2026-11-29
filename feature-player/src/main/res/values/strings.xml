@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_to_liked_songs">Add to Liked Songs</string>
+    <string name="remove_from_liked_songs">Remove from Liked Songs</string>
+    <string name="share">Share</string>
+    <string name="add_to_playlist">Add to playlist</string>
+    <string name="hide_this_song">Hide this song</string>
+    <string name="add_to_queue">Add to Queue</string>
+    <string name="go_to_queue">Go to Queue</string>
+    <string name="go_to_album">Go to album</string>
+    <string name="go_to_artists">Go to artists</string>
+    <string name="start_a_jam">Start a Jam</string>
+    <string name="premium">Premium</string>
+    <string name="exclude_track">Exclude track from your taste profile</string>
+    <string name="sleep_timer">Sleep timer</string>
+    <string name="go_to_song_radio">Go to song radio</string>
+    <string name="view_song_credits">View song credits</string>
+    <string name="show_spotify_code">Show Spotify Code</string>
+</resources>

@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dark_gray"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="32dp">
+
+        <!-- Handle -->
+        <View
+            android:layout_width="40dp"
+            android:layout_height="4dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:background="@color/gray" />
+
+        <!-- Header -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="24dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivSongCover"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:scaleType="centerCrop"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:shapeAppearanceOverlay="@style/RoundedImage"
+                tools:src="@drawable/pic1" />
+
+            <TextView
+                android:id="@+id/tvSongTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:maxLines="1"
+                android:ellipsize="end"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/ivSongCover"
+                app:layout_constraintTop_toTopOf="@id/ivSongCover"
+                tools:text="Song Title" />
+
+            <TextView
+                android:id="@+id/tvArtistName"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/gray"
+                android:textSize="14sp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="@id/tvSongTitle"
+                app:layout_constraintTop_toBottomOf="@id/tvSongTitle"
+                tools:text="Artist Name" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#33FFFFFF"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Menu Items -->
+        <LinearLayout
+            android:id="@+id/llShare"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_share"
+                app:tint="@color/white" />
+            <TextView
+                style="@style/SongMenuTextStyle"
+                android:text="@string/share" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llLike"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:id="@+id/ivLikeIcon"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_add"
+                app:tint="@color/white" />
+            <TextView
+                android:id="@+id/tvLikeText"
+                style="@style/SongMenuTextStyle"
+                android:text="@string/add_to_liked_songs" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llAddToPlaylist"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_library"
+                app:tint="@color/white" />
+            <TextView
+                style="@style/SongMenuTextStyle"
+                android:text="@string/add_to_playlist" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llHide"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_down"
+                android:rotation="45"
+                app:tint="@color/white" />
+            <TextView
+                style="@style/SongMenuTextStyle"
+                android:text="@string/hide_this_song" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llAddToQueue"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/list_wait"
+                app:tint="@color/white" />
+            <TextView
+                style="@style/SongMenuTextStyle"
+                android:text="@string/add_to_queue" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llGoToQueue"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/list_wait"
+                app:tint="@color/white" />
+            <TextView
+                style="@style/SongMenuTextStyle"
+                android:text="@string/go_to_queue" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llGoToAlbum"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_logo_placeholder"
+                app:tint="@color/white" />
+            <TextView
+                style="@style/SongMenuTextStyle"
+                android:text="@string/go_to_album" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llGoToArtists"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_logo_placeholder"
+                app:tint="@color/white" />
+            <TextView
+                style="@style/SongMenuTextStyle"
+                android:text="@string/go_to_artists" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llStartJam"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_logo_placeholder"
+                app:tint="@color/white" />
+            <TextView
+                style="@style/SongMenuTextStyle"
+                android:layout_weight="1"
+                android:text="@string/start_a_jam" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/premium"
+                android:textColor="@color/spotify_green"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:drawableStart="@drawable/ic_premium"
+                android:drawablePadding="4dp"
+                app:drawableTint="@color/spotify_green"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llExclude"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_down"
+                android:rotation="180"
+                app:tint="@color/white" />
+            <TextView
+                style="@style/SongMenuTextStyle"
+                android:text="@string/exclude_track" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llSleepTimer"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_history"
+                app:tint="@color/white" />
+            <TextView
+                style="@style/SongMenuTextStyle"
+                android:text="@string/sleep_timer" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llSongRadio"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_logo_placeholder"
+                app:tint="@color/white" />
+            <TextView
+                style="@style/SongMenuTextStyle"
+                android:text="@string/go_to_song_radio" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llCredits"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_logo_placeholder"
+                app:tint="@color/white" />
+            <TextView
+                style="@style/SongMenuTextStyle"
+                android:text="@string/view_song_credits" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llShowCode"
+            style="@style/SongMenuItemStyle">
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_logo_placeholder"
+                app:tint="@color/white" />
+            <TextView
+                style="@style/SongMenuTextStyle"
+                android:text="@string/show_spotify_code" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>
