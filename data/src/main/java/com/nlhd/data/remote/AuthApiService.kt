@@ -1,10 +1,10 @@
 package com.nlhd.data.remote
 
 import com.nlhd.domain.models.auth.LoginRequest
-import com.nlhd.domain.models.auth.LoginResponse
 import com.nlhd.domain.models.auth.RegisterRequest
-import com.nlhd.domain.models.auth.RegisterResponse
+import com.nlhd.domain.models.auth.SendOtpRequest
 import com.nlhd.domain.models.auth.UpdateProfileRequest
+import com.nlhd.domain.models.auth.VerifyOtpRequest
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
@@ -23,6 +23,20 @@ import javax.inject.Singleton
 class AuthApiService @Inject constructor(
     private val client: HttpClient
 ) {
+    suspend fun sendOtp(request: SendOtpRequest): HttpResponse {
+        return client.post("users/send-otp") {
+            contentType(ContentType.Application.Json)
+            setBody(request)
+        }.body()
+    }
+
+    suspend fun verifyOtp(request: VerifyOtpRequest): HttpResponse {
+        return client.post("users/verify-otp") {
+            contentType(ContentType.Application.Json)
+            setBody(request)
+        }.body()
+    }
+
     suspend fun register(request: RegisterRequest): HttpResponse {
         return client.post("users") {
             contentType(ContentType.Application.Json)
@@ -48,6 +62,12 @@ class AuthApiService @Inject constructor(
             header(HttpHeaders.Authorization, "Bearer $token")
             contentType(ContentType.Application.Json)
             setBody(request)
+        }.body()
+    }
+
+    suspend fun logout(token: String): HttpResponse {
+        return client.post("users/logout") {
+            header(HttpHeaders.Authorization, "Bearer $token")
         }.body()
     }
 }

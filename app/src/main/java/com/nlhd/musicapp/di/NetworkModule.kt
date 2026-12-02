@@ -29,6 +29,7 @@ object NetworkModule {
             }
             install(ContentNegotiation) {
                 json(Json {
+                    encodeDefaults = true
                     ignoreUnknownKeys = true
                     isLenient = true
                     classDiscriminator = "type"

@@ -19,15 +19,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.common.Player
 import android.graphics.Color
-import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import coil.load
 import androidx.appcompat.app.AlertDialog
 import com.google.android.material.snackbar.Snackbar
-import com.nlhd.domain.models.songs.Song
 import com.nlhd.musicapp.databinding.ActivityMainBinding
 import com.nlhd.feature_player.fragments.PlayerBottomSheetFragment
 import com.nlhd.feature_player.viewmodels.PlayerViewModel
@@ -182,10 +179,6 @@ class MainActivity : AppCompatActivity() {
         binding.ivShuffle.setOnClickListener {
             playerViewModel.toggleShuffleMode()
         }
-
-        binding.ivRepeat.setOnClickListener {
-            playerViewModel.toggleRepeatMode()
-        }
     }
 
     private fun observeSession() {
@@ -253,25 +246,6 @@ class MainActivity : AppCompatActivity() {
                 binding.ivShuffle.setColorFilter(
                     if (isEnabled) Color.parseColor("#1DB954") else Color.WHITE
                 )
-            }
-        }
-
-        lifecycleScope.launch {
-            playerViewModel.repeatMode.collectLatest { mode ->
-                when (mode) {
-                    Player.REPEAT_MODE_OFF -> {
-                        binding.ivRepeat.setImageResource(R.drawable.repeat)
-                        binding.ivRepeat.setColorFilter(Color.WHITE)
-                    }
-                    Player.REPEAT_MODE_ALL -> {
-                        binding.ivRepeat.setImageResource(R.drawable.repeat)
-                        binding.ivRepeat.setColorFilter(Color.parseColor("#1DB954"))
-                    }
-                    Player.REPEAT_MODE_ONE -> {
-                        binding.ivRepeat.setImageResource(R.drawable.ic_repeat_one)
-                        binding.ivRepeat.setColorFilter(Color.parseColor("#1DB954"))
-                    }
-                }
             }
         }
 

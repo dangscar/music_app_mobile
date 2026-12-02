@@ -4,11 +4,11 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class UserX(
-    val _id: String,
-    val avatar: String,
-    val createdAt: String,
+    val _id: String? = null,
+    val avatar: String? = null,
+    val createdAt: String? = null,
     val email: String,
-    val role: String,
-    val updatedAt: String,
+    val role: String? = null,
+    val updatedAt: String? = null,
     val username: String
 )

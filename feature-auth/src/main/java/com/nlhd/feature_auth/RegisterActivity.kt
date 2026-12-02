@@ -2,7 +2,10 @@ package com.nlhd.feature_auth
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
+import android.view.View
 import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -11,9 +14,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.nlhd.domain.models.auth.RegisterRequest
 import com.nlhd.feature_auth.databinding.ActivityRegisterBinding
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -27,6 +30,7 @@ class RegisterActivity : AppCompatActivity() {
         binding = ActivityRegisterBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        setupBackPress()
         setupListeners()
         observeViewModel()
 
@@ -37,24 +41,35 @@ class RegisterActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupListeners() {
-        binding.btnRegister.setOnClickListener {
-            val username = binding.etUsername.text.toString()
-            val email = binding.etEmail.text.toString()
-            val password = binding.etPassword.text.toString()
-
-            if (username.isBlank() || email.isBlank() || password.isBlank()) {
-                Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show()
-                return@setOnClickListener
+    private fun setupBackPress() {
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() {
+                if (!viewModel.handleBackPressed()) {
+                    finish()
+                }
             }
+        })
+    }
 
-            val request = RegisterRequest(
-                username = username,
-                email = email,
-                password = password,
-                avatar = "https://i.pinimg.com/736x/46/12/5f/46125f78d9efe0fe7f96fc71c6f70670.jpg" // Default avatar
-            )
-            viewModel.register(request)
+    private fun setupListeners() {
+        binding.btnSendOtp.setOnClickListener {
+            val email = binding.etEmail.text.toString().trim()
+            viewModel.sendOtp(email)
+        }
+
+        binding.btnVerifyOtp.setOnClickListener {
+            val otp = binding.etOtp.text.toString().trim()
+            viewModel.verifyOtp(otp)
+        }
+
+        binding.btnResendOtp.setOnClickListener {
+            viewModel.resendOtp()
+        }
+
+        binding.btnRegister.setOnClickListener {
+            val username = binding.etUsername.text.toString().trim()
+            val password = binding.etPassword.text.toString().trim()
+            viewModel.register(username, password)
         }
 
         binding.tvLogin.setOnClickListener {
@@ -67,21 +82,81 @@ class RegisterActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    viewModel.isLoading.collect { isLoading ->
-                        binding.btnRegister.isEnabled = !isLoading
-                        binding.btnRegister.text = if (isLoading) "Registering..." else "Continue"
+                    viewModel.currentStep.collectLatest { step ->
+                        updateUiForStep(step)
                     }
                 }
+
                 launch {
-                    viewModel.error.collect { message ->
+                    viewModel.isLoading.collectLatest { isLoading ->
+                        binding.btnSendOtp.isEnabled = !isLoading
+                        binding.btnSendOtp.text = if (isLoading) "Sending OTP..." else "Send OTP"
+
+                        binding.btnVerifyOtp.isEnabled = !isLoading
+                        binding.btnVerifyOtp.text = if (isLoading) "Verifying..." else "Verify OTP"
+
+                        binding.btnRegister.isEnabled = !isLoading
+                        binding.btnRegister.text = if (isLoading) "Creating Account..." else "Complete Registration"
+
+                        binding.btnResendOtp.isEnabled = !isLoading
+                    }
+                }
+
+                launch {
+                    viewModel.error.collectLatest { message ->
+                        Log.d("AAA", message)
                         Toast.makeText(this@RegisterActivity, message, Toast.LENGTH_LONG).show()
                     }
                 }
+
                 launch {
-                    viewModel.success.collect {
+                    viewModel.message.collectLatest { message ->
+                        Toast.makeText(this@RegisterActivity, message, Toast.LENGTH_SHORT).show()
+                        Log.d("AAA", message)
+                    }
+                }
+
+                launch {
+                    viewModel.registerSuccess.collectLatest {
                         navigateToMain()
                     }
                 }
+            }
+        }
+    }
+
+    private fun updateUiForStep(step: RegisterStep) {
+        when (step) {
+            RegisterStep.SEND_OTP -> {
+                binding.tvStepIndicator.text = "Step 1 of 3"
+                binding.tvTitle.text = "Create Account"
+                binding.tvSubtitle.text = "Enter your email to receive an OTP code"
+                binding.layoutStep1.visibility = View.VISIBLE
+                binding.layoutStep2.visibility = View.GONE
+                binding.layoutStep3.visibility = View.GONE
+                binding.tvOr.visibility = View.VISIBLE
+                binding.llSocial.visibility = View.VISIBLE
+            }
+            RegisterStep.VERIFY_OTP -> {
+                binding.tvStepIndicator.text = "Step 2 of 3"
+                binding.tvTitle.text = "Verify Email"
+                binding.tvSubtitle.text = "Enter the 6-digit code sent to your email"
+                binding.tvOtpInfo.text = "An OTP code has been sent to ${viewModel.email.value}"
+                binding.layoutStep1.visibility = View.GONE
+                binding.layoutStep2.visibility = View.VISIBLE
+                binding.layoutStep3.visibility = View.GONE
+                binding.tvOr.visibility = View.GONE
+                binding.llSocial.visibility = View.GONE
+            }
+            RegisterStep.REGISTER_INFO -> {
+                binding.tvStepIndicator.text = "Step 3 of 3"
+                binding.tvTitle.text = "Account Details"
+                binding.tvSubtitle.text = "Choose your username and password"
+                binding.layoutStep1.visibility = View.GONE
+                binding.layoutStep2.visibility = View.GONE
+                binding.layoutStep3.visibility = View.VISIBLE
+                binding.tvOr.visibility = View.GONE
+                binding.llSocial.visibility = View.GONE
             }
         }
     }

@@ -4,6 +4,6 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class User(
-    val token: String,
-    val user: UserX
+    val token: String? = null,
+    val user: UserX? = null
 )

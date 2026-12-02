@@ -1,9 +1,11 @@
 package com.nlhd.feature_profile
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -43,9 +45,9 @@ class ProfileFragment : Fragment() {
         binding.ivBack.setOnClickListener {
             findNavController().navigateUp()
         }
-        
+
         binding.btnLogout.setOnClickListener {
-            // Implementation for logout if needed
+            viewModel.logout()
         }
 
         binding.btnEditProfile.setOnClickListener {
@@ -59,17 +61,46 @@ class ProfileFragment : Fragment() {
     private fun observeViewModel() {
         viewLifecycleOwner.lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.profile.collectLatest { userResponse ->
-                    userResponse?.data?.let { user ->
-                        binding.tvUsername.text = user.username
-                        binding.tvEmail.text = user.email
-                        binding.ivAvatar.load(user.avatar) {
-                            placeholder(R.drawable.ic_logo_placeholder)
-                            error(R.drawable.ic_logo_placeholder)
+                launch {
+                    viewModel.profile.collectLatest { userResponse ->
+                        userResponse?.data?.let { user ->
+                            binding.tvUsername.text = user.username
+                            binding.tvEmail.text = user.email
+                            binding.ivAvatar.load(user.avatar) {
+                                placeholder(R.drawable.ic_logo_placeholder)
+                                error(R.drawable.ic_logo_placeholder)
+                            }
                         }
                     }
                 }
+
+                launch {
+                    viewModel.isLoading.collectLatest { isLoading ->
+                        binding.btnLogout.isEnabled = !isLoading
+                    }
+                }
+
+                launch {
+                    viewModel.logoutEvent.collectLatest { result ->
+                        val message = result.getOrNull()?.message
+                            ?: result.exceptionOrNull()?.message
+                            ?: "Logged out successfully"
+                        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+                        navigateToIntro()
+                    }
+                }
             }
+        }
+    }
+
+    private fun navigateToIntro() {
+        try {
+            val intent = Intent(requireContext(), Class.forName("com.nlhd.feature_auth.IntroActivity"))
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            requireActivity().finish()
+        } catch (e: Exception) {
+            Toast.makeText(requireContext(), "Could not navigate to intro screen", Toast.LENGTH_SHORT).show()
         }
     }
 
