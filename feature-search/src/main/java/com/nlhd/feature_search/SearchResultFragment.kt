@@ -6,7 +6,9 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.activityViewModels
 import androidx.fragment.app.viewModels
@@ -50,8 +52,40 @@ class SearchResultFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         currentQuery = arguments?.getString("query")
+        setUpPadding()
         setupUI()
         observeViewModel()
+    }
+
+    private fun setUpPadding() {
+        val bottomNav = requireActivity().findViewById<View>(
+            resources.getIdentifier("bottomNav", "id", requireActivity().packageName)
+        )
+        val minPlayer = requireActivity().findViewById<View>(
+            resources.getIdentifier("clMiniPlayer", "id", requireActivity().packageName)
+        )
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                playerViewModel.currentSong.collectLatest { song ->
+                    bottomNav?.doOnLayout { nav ->
+                        val navHeight = nav.height
+                        if (song != null) {
+                            minPlayer?.doOnLayout { player ->
+                                binding.rvSearch.clipToPadding = false
+                                binding.rvSearch.updatePadding(bottom = navHeight + player.height)
+                            } ?: run {
+                                binding.rvSearch.clipToPadding = false
+                                binding.rvSearch.updatePadding(bottom = navHeight)
+                            }
+                        } else {
+                            binding.rvSearch.clipToPadding = false
+                            binding.rvSearch.updatePadding(bottom = navHeight)
+                        }
+                    }
+                }
+            }
+        }
     }
 
     private fun setupUI() {

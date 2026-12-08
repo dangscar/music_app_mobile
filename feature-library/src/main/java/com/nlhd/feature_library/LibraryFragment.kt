@@ -14,7 +14,9 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.core.view.doOnLayout
+import androidx.core.view.isVisible
 import androidx.core.view.updatePadding
+import androidx.paging.LoadState
 import coil.load
 import com.nlhd.feature_library.adapter.LibraryAdapter
 import com.nlhd.feature_library.adapter.LibraryItem
@@ -125,6 +127,10 @@ class LibraryFragment : Fragment() {
     }
 
     private fun observeViewModel() {
+        libraryAdapter.addLoadStateListener { loadState ->
+            binding.progressBar.isVisible = loadState.refresh is LoadState.Loading
+        }
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.pagingDataFlow.collectLatest { pagingData ->
                 libraryAdapter.submitData(pagingData)
