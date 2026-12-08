@@ -28,5 +28,7 @@ data class SongSearchItem(
     val __v: Int? = null,
     val isFavorite: Boolean = false,
     override val image: String,
-    override val subtitle: String
+    override val subtitle: String,
+    val backgroundColor: String? = "#121212",
+    val subtitleUrl: String? = null
 ) : SearchItem()

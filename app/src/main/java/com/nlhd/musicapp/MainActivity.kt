@@ -225,6 +225,16 @@ class MainActivity : AppCompatActivity() {
                     binding.tvMiniPlayerTitle.text = song.title
                     binding.tvMiniPlayerArtist.text = song.artistIds.joinToString(", ") { it.name }
                     binding.ivSongCover.load(song.coverImage)
+
+                    val bgColorStr = song.backgroundColor ?: "#121212"
+                    try {
+                        val colorInt = Color.parseColor(bgColorStr)
+                        (binding.clMiniPlayer.background?.mutate() as? android.graphics.drawable.GradientDrawable)?.setColor(colorInt)
+                            ?: binding.clMiniPlayer.setBackgroundColor(colorInt)
+                    } catch (_: Exception) {
+                        val defaultColorInt = Color.parseColor("#121212")
+                        (binding.clMiniPlayer.background?.mutate() as? android.graphics.drawable.GradientDrawable)?.setColor(defaultColorInt)
+                    }
                 } else {
                     binding.clMiniPlayer.visibility = View.GONE
                 }

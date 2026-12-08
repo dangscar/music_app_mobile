@@ -1,6 +1,7 @@
 package com.nlhd.feature_player.fragments
 
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -108,14 +109,29 @@ class PlayerBottomSheetFragment : BottomSheetDialogFragment() {
     }
 
     @OptIn(UnstableApi::class)
-    private fun updateVideoPlayer(url: String?) {
+    private fun updateVideoPlayer(backgroundColorStr: String?, url: String?) {
         viewModel.setupVideoPlayer(url)
+
+        val mainColor = try {
+            Color.parseColor(backgroundColorStr ?: "#121212")
+        } catch (_: Exception) {
+            Color.parseColor("#121212")
+        }
+        val darkColor = Color.parseColor("#121212")
 
         if (url.isNullOrEmpty()) {
             binding.playerView.player = null
             binding.playerView.isVisible = false
             binding.cvCover.isVisible = true
             binding.ivSongCover.isVisible = false
+
+            val gradientDrawable = GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(mainColor, darkColor)
+            )
+            binding.vTopBackground.background = gradientDrawable
+            binding.nsvMain.setBackgroundColor(darkColor)
+            binding.cvLyrics.setCardBackgroundColor(mainColor)
             return
         }
 
@@ -123,6 +139,14 @@ class PlayerBottomSheetFragment : BottomSheetDialogFragment() {
         binding.cvCover.visibility = View.INVISIBLE
         binding.ivSongCover.visibility = View.VISIBLE
         binding.playerView.player = viewModel.videoPlayer
+
+        val videoGradientDrawable = GradientDrawable(
+            GradientDrawable.Orientation.TOP_BOTTOM,
+            intArrayOf(Color.TRANSPARENT, Color.TRANSPARENT, darkColor)
+        )
+        binding.vTopBackground.background = videoGradientDrawable
+        binding.nsvMain.setBackgroundColor(darkColor)
+        binding.cvLyrics.setCardBackgroundColor(mainColor)
     }
 
     private fun Int.toPx(): Int = (this * resources.displayMetrics.density).toInt()
@@ -212,6 +236,11 @@ class PlayerBottomSheetFragment : BottomSheetDialogFragment() {
             songMenuBottomSheet.show(childFragmentManager, "SongMenuBottomSheet")
         }
 
+        binding.cvLyrics.setOnClickListener {
+            val lyricsBottomSheet = LyricsBottomSheetFragment()
+            lyricsBottomSheet.show(childFragmentManager, "LyricsBottomSheet")
+        }
+
         binding.timeBar.addListener(object : TimeBar.OnScrubListener {
 
             override fun onScrubStart(timeBar: TimeBar, position: Long) {}
@@ -247,7 +276,7 @@ class PlayerBottomSheetFragment : BottomSheetDialogFragment() {
                     binding.tvArtistCardName.text = it.artistIds[0].name
                     binding.tvExploreTitle.text = "Explore ${it.artistIds[0].name}"
                     binding.ivSongCover.load(it.coverImage)
-                    updateVideoPlayer(it.videoUrl)
+                    updateVideoPlayer(it.backgroundColor, it.videoUrl)
                     binding.ivLike.setImageResource(if (it.isFavorite) R.drawable.ic_checked else R.drawable.ic_add)
                     if (!it.isFavorite) {
                         binding.ivLike.setColorFilter(Color.WHITE)

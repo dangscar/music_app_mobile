@@ -17,6 +17,8 @@ data class Song(
     val plays: Int,
     val title: String,
     val updatedAt: String,
-    val videoUrl: String? =null,
-    val isFavorite: Boolean = false
+    val videoUrl: String? = null,
+    val isFavorite: Boolean = false,
+    val backgroundColor: String? = "#121212",
+    val subtitleUrl: String? = null
 )

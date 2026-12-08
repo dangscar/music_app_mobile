@@ -93,7 +93,9 @@ class SearchResultAdapter(
                 createdAt = songSearchItem.createdAt,
                 updatedAt = songSearchItem.updatedAt,
                 videoUrl = songSearchItem.videoUrl,
-                isFavorite = songSearchItem.isFavorite
+                isFavorite = songSearchItem.isFavorite,
+                backgroundColor = songSearchItem.backgroundColor,
+                subtitleUrl = songSearchItem.subtitleUrl
             )
             binding.root.setOnClickListener {
                 Log.d("AAA", "bind: $song")
