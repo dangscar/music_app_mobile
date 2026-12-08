@@ -8,6 +8,8 @@ import com.nlhd.domain.models.auth.LogoutResponse
 import com.nlhd.domain.models.auth.MessageResponse
 import com.nlhd.domain.models.auth.RegisterRequest
 import com.nlhd.domain.models.auth.RegisterResponse
+import com.nlhd.domain.models.auth.ResetPasswordRequest
+import com.nlhd.domain.models.auth.ResetPasswordResponse
 import com.nlhd.domain.models.auth.SendOtpRequest
 import com.nlhd.domain.models.auth.SendOtpResponse
 import com.nlhd.domain.models.auth.UpdateProfileRequest
@@ -51,6 +53,48 @@ class AuthRepositoryImpl @Inject constructor(
         return try {
             val response = apiService.verifyOtp(request)
             val result = response.body<VerifyOtpResponse>()
+            if (result.success) {
+                Result.success(result)
+            } else {
+                Result.failure(Exception(result.message))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun sendForgotPasswordOtp(request: SendOtpRequest): Result<SendOtpResponse> {
+        return try {
+            val response = apiService.sendForgotPasswordOtp(request)
+            val result = response.body<SendOtpResponse>()
+            if (result.success) {
+                Result.success(result)
+            } else {
+                Result.failure(Exception(result.message))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun verifyForgotPasswordOtp(request: VerifyOtpRequest): Result<VerifyOtpResponse> {
+        return try {
+            val response = apiService.verifyForgotPasswordOtp(request)
+            val result = response.body<VerifyOtpResponse>()
+            if (result.success) {
+                Result.success(result)
+            } else {
+                Result.failure(Exception(result.message))
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun resetPassword(request: ResetPasswordRequest): Result<ResetPasswordResponse> {
+        return try {
+            val response = apiService.resetPassword(request)
+            val result = response.body<ResetPasswordResponse>()
             if (result.success) {
                 Result.success(result)
             } else {
